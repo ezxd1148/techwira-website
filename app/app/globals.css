@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+    /* ── Brand & Accent ── */
+    --color-primary: #000000;
+    --color-on-primary: #ffffff;
+
+    /* ── Surface ── */
+    --color-canvas: #ffffff;
+    --color-canvas-warm: #fefefe;
+    --color-hairline: #e7eaf0;
+    --color-hairline-soft: #c9ccd1;
+    --color-surface-cool: #d0d4d4;
+    --color-scrim: #1a1a1a;
+    --color-footer: #030303;
+
+    /* ── Text ── */
+    --color-ink: #030303;
+    --color-ink-soft: #1a1a1a;
+    --color-graphite: #404040;
+    --color-slate: #676f7b;
+    --color-slate-soft: #727a85;
+    --color-mute: #6b7280;
+    --color-stone: #939393;
+    --color-ash: #999999;
+
+    /* ── Font ── */
+    --font-sans: var(--font-inter);
+
+    /* ── Custom Spacing ── */
+    --spacing-section: 4rem;
+    --spacing-section-lg: 6rem;
+
+    /* ── Custom Tracking ── */
+    --tracking-display: -0.025em;
+    --tracking-body-tight: -0.01em;
+    --tracking-eyebrow: 0.025em;
+    --tracking-micro-caps: 0.012em;
+    --tracking-meta: -0.02em;
+}
+
+/*
+ * Base layer — reset to the Runwai editorial canvas.
+ * No shadows, no decorative colour, no gradient buttons.
+ */
+
+body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family:
+        var(--font-inter),
+        Inter,
+        system-ui,
+        -apple-system,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Editorial utility classes that map directly to DESIGN.md tokens ── */
+
+.text-display {
+    font-size: 3rem; /* 48px */
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+}
+
+.text-display-sm {
+    font-size: 2.5rem; /* 40px */
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+
+.text-heading-md {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+
+.text-heading-sm {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 400;
+    line-height: 1;
+}
+
+.text-subtitle {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 400;
+    line-height: 1;
+}
+
+.text-eyebrow {
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    line-height: 1.43;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+}
+
+.text-micro-caps {
+    font-size: 0.6875rem; /* 11px */
+    font-weight: 450;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-micro-caps);
+    text-transform: uppercase;
+}
+
+.text-meta {
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-meta);
+}
+
+.text-body-tight {
+    font-size: 1rem; /* 16px */
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-body-tight);
+}
+
+/* ── Button primitives ── */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem; /* 40px */
+    padding: 0 1.5rem; /* 12px / 24px */
+    font-size: 0.875rem; /* 14px */
+    font-weight: 600;
+    line-height: 1.43;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: 9999px; /* rounded.full */
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.btn-primary-on-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.43;
+    background: var(--color-on-primary);
+    color: var(--color-primary);
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+}
+
+.btn-primary-on-dark:hover {
+    opacity: 0.85;
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.43;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    border-radius: 9999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.btn-ghost:hover {
+    background: var(--color-hairline);
+}
+
+/* ── Hairline divider ── */
+
+.hairline-divider {
+    border: 0;
+    height: 1px;
+    background: var(--color-hairline);
+    margin: 0;
+}
+
+/* ── Hero cinematic backdrop (scrim + subtle depth) ── */
+
+.hero-cinematic {
+    background: radial-gradient(
+        ellipse 80% 60% at 50% 40%,
+        #2a2a2a 0%,
+        #1a1a1a 60%,
+        #0d0d0d 100%
+    );
+}
+
+/* Subtle dot-grid overlay for texture (simulates photographic grain) */
+.hero-cinematic::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px
+    );
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+/* ── CTA interlude panel ── */
+
+.cta-interlude {
+    background: radial-gradient(
+        ellipse 60% 50% at 30% 50%,
+        #2a2a2a 0%,
+        #1a1a1a 100%
+    );
+    border-radius: 1rem; /* rounded.lg = 16px */
+}
+
+/* ── Platform icon holder (no rounding, flat black) ── */
+
+.platform-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    transition: color 0.15s ease;
+}
+
+/* ── Media thumbnail placeholder ── */
+
+.media-thumb {
+    background: var(--color-surface-cool);
+    border-radius: 0.5rem; /* rounded.md = 8px */
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
